@@ -1,6 +1,6 @@
 # Maus-Training
 
-Ein Übungsspiel für Maus-Anfänger: Maus bewegen, links klicken, rechts klicken, doppelklicken, ziehen und mit dem Mausrad scrollen. Dreizehn Level, bis zu drei Sterne pro Level, einstellbare Zielgröße und Ton.
+Ein Übungsspiel für Maus-Anfänger: Maus bewegen, links klicken, rechts klicken, doppelklicken, ziehen und mit dem Mausrad scrollen. Vierzehn Level, bis zu drei Sterne pro Level, einstellbare Zielgröße und Ton.
 
 Level 7 übt das Mausrad: drehen, bis ein Stern auftaucht, und mit Strg + Rad ein Bild vergrößern und wieder verkleinern.
 
@@ -9,6 +9,8 @@ Level 8 übt genaues Zielen an Dingen, die es am PC wirklich gibt: Fenster-Knöp
 Level 9 „Maus-Meister“ mischt alles aus Level 1 bis 8 unter Zeitdruck: Links- und Rechtsklick, Doppelklick, Berühren, Datei in den Ordner ziehen, Mausrad drücken, Mausrad über einem Ring drehen und winzige Ziele. Jede Art kommt pro Durchgang mehrmals vor; Farben und eine Legende zeigen, was gebraucht wird.
 
 Level 10 bis 13 zeigen nachgebaute Bildschirme (Desktop, Datei-Explorer, Browser) ganz ohne Farbcode: Die Schüler lesen eine Aufgabe wie „Öffne den Ordner »Fotos«“ oder „Speichere das Bild“ und entscheiden selbst, ob ein Doppelklick, ein einfacher Linksklick oder ein Rechtsklick nötig ist. Im Browser kommen Scrollen auf einer langen Seite und die mittlere Taste dazu (Link in neuem Tab öffnen, Tab schließen). Vor jedem dieser Level erklärt eine Regel-Seite mit Beispielen, wann welcher Klick nötig ist; die ersten Aufgaben sind geführte Übungen mit Tipp, die nicht als Fehler zählen. Jeder richtige Klick zeigt seine echte Folge (Ordner geht auf, Datei verschwindet, Seite lädt …). Bei einem falschen Klick erklärt das Spiel die passende Regel.
+
+Level 14 „Programmier-Blöcke“ übt die Maus-Griffe, die man auf scratch.mit.edu braucht, in einer eigenen, nachgebauten Oberfläche (kein Scratch-Logo, keine Original-Grafiken). Schritt für Schritt entsteht ein kleines Programm: Blöcke aus der Palette in den Skriptbereich ziehen und unter einen anderen Block einrasten lassen (ein grauer Schatten zeigt, wo er landet), eine Zahl im kleinen weißen Feld ändern, eine Farbe über das ▾ auswählen, einen runden Zahlenblock („Zufallszahl“) in eine Lücke ziehen und das Programm mit ▶ starten. Danach wird das ganze Skript am obersten Block verschoben – wer in der Mitte greift, sieht, dass sich der Stapel trennt. Zum Schluss werden Blöcke gelöscht: durch Zurückziehen in die Palette und per Rechtsklick → „Block löschen“. Eine Regel-Seite erklärt vorher alle Griffe; bei Fehlern sagt der Hinweis, was zu tun ist.
 
 Alles steckt in einer Datei: `Maus-Training.html` im Browser öffnen, fertig. Kein Server, keine Installation, kein Internet nötig.
 

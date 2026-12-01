@@ -370,6 +370,61 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
 .strip{height:calc(110px*var(--s));border-radius:8px;flex:none;max-width:34em}
 .quiz{background:#eef6ee;border-radius:10px;padding:14px 18px;font-weight:700;display:flex;gap:10px;align-items:center;max-width:34em}
 .foot{color:#5b6576;font-size:calc(13px*var(--s));padding:10px 0 4px;border-top:1px solid #e1e5ec}
+/* ---------- Programmier-Blöcke (erinnert an Scratch, eigene Gestaltung) ---------- */
+.bw{position:absolute;inset:0;--s:1;display:grid;grid-template-columns:calc(250px*var(--s)) 1fr calc(260px*var(--s));font:700 calc(15px*var(--s))/1.2 Nunito,"Segoe UI",system-ui,sans-serif;color:#1b1f27;background:#f4f6fb;animation:fadeIn .3s}
+.bpal{background:#fff;border-right:2px solid #dde3ee;padding:8px 12px;overflow:hidden auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:9px;transition:background .15s}
+.bpal.del{background:#ffe7e5}
+.bpal h5{margin:2px 0 -2px;font:700 calc(13px*var(--s)) Fredoka,Nunito,sans-serif;color:#5a6478;display:flex;align-items:center;gap:6px}
+.bpal h5 i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.bpal .sb,.bpal .sb-rep{align-self:flex-start}
+@media(max-height:760px){.bpal{gap:6px}.bpal h5{margin:0 0 -3px}}
+.btrash{display:none;margin-top:auto;text-align:center;color:#c0392b;font-weight:800}.bpal.del .btrash{display:block}
+.bsa{position:relative;overflow:hidden;background-color:#f9fafd;background-image:radial-gradient(#d6dcea 1.3px,transparent 1.3px);background-size:22px 22px}
+.bsa-lab{position:absolute;left:12px;top:8px;color:#9aa3b5;font-size:calc(13px*var(--s));pointer-events:none}
+.bst{border-left:2px solid #dde3ee;background:#fff;padding:10px;display:flex;flex-direction:column;gap:8px}
+.bst-bar{display:flex;gap:8px;align-items:center}
+.bflag,.bstop{width:calc(36px*var(--s));height:calc(30px*var(--s));border-radius:8px;display:grid;place-items:center;font-size:calc(16px*var(--s))}
+.bflag{background:#e3f6e9;color:#1d9a4e;border:2px solid #9fdcb5}.bflag:hover{background:#c8eed6}
+.bstop{background:#fde8e6;color:#d0392f;border:2px solid #f4b8b2}
+.bflag.on{background:#1d9a4e;color:#fff}
+.bstage{position:relative;aspect-ratio:4/3;background:linear-gradient(#dff1ff 0 70%,#cdeccf 70%);border:2px solid #dde3ee;border-radius:10px;overflow:hidden}
+.bsprite{position:absolute;left:50%;top:58%;width:22%;translate:-50% -50%;transition:left .45s ease-in-out,rotate .45s ease-in-out}
+.bsprite svg{display:block;width:100%;height:auto}
+.bsay{position:absolute;left:50%;top:10%;translate:-20% 0;background:#fff;border:2px solid #b9c2d3;border-radius:12px;padding:3px 9px;font-size:calc(13px*var(--s));white-space:nowrap}
+.bst-info{color:#5a6478;font-size:calc(13px*var(--s));font-weight:600;line-height:1.35}
+/* Blöcke */
+.sb{--c:#4a7fe0;--d:#3563bd;position:relative;width:max-content;cursor:grab}
+.bsa>.sb,.bw>.sb,.bw>.sb-rep,.bsa>.sb-rep{position:absolute}
+.sb-b{position:relative;background:var(--c);border:1.5px solid var(--d);border-radius:6px;color:#fff;padding:calc(7px*var(--s)) calc(12px*var(--s));min-height:calc(38px*var(--s));display:flex;align-items:center;gap:calc(6px*var(--s));white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.sb-b::before{content:"";position:absolute;left:calc(14px*var(--s));top:-1.5px;width:calc(22px*var(--s));height:calc(5px*var(--s));background:var(--notch,#f9fafd);border:1.5px solid var(--d);border-top:0;border-radius:0 0 5px 5px}
+.sb-b::after{content:"";position:absolute;left:calc(14px*var(--s));bottom:calc(-6.5px*var(--s));width:calc(22px*var(--s));height:calc(5px*var(--s));background:var(--c);border:1.5px solid var(--d);border-top:0;border-radius:0 0 5px 5px;z-index:1}
+.sb.hat>.sb-b{border-radius:22px 22px 6px 6px;padding-top:calc(16px*var(--s))}.sb.hat>.sb-b::before{display:none}
+.sb-n>.sb>.sb-b::before{display:none}
+.bpal .sb-b::before{--notch:#fff}
+.sb-go{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:#1d9a4e;color:#fff;font-size:.8em;border:2px solid #fff}
+.sb-num,.sb-dd{display:inline-flex;align-items:center;justify-content:center;min-width:calc(34px*var(--s));height:calc(26px*var(--s));border-radius:13px;padding:0 9px;font-weight:800;cursor:text}
+.sb-num{background:#fff;color:#1b1f27;border:1.5px solid rgba(0,0,0,.15)}
+.sb-num.edit{outline:3px solid #ffbf3c;box-shadow:0 0 0 6px rgba(255,191,60,.35)}
+.sb-num.edit.all span{background:#b8d4ff}
+.sb-num.edit:not(.all)::after{content:"";width:2px;height:1em;background:#1b1f27;margin-left:1px;animation:blink 1s steps(1) infinite}
+.sb-num.has{background:transparent;border:0;padding:0;min-width:0}
+.sb-num.drop{box-shadow:0 0 0 4px #fff,0 0 0 7px #ffbf3c}
+.sb-dd{background:var(--d);color:#fff;border:1.5px solid rgba(0,0,0,.2);gap:5px;cursor:pointer}
+.sb-dd i{font-style:normal;font-size:.8em}
+.sb-rep{--c:#4cb96a;--d:#36944f;display:inline-flex;align-items:center;gap:5px;width:max-content;background:var(--c);border:1.5px solid var(--d);border-radius:999px;color:#fff;padding:calc(4px*var(--s)) calc(12px*var(--s));min-height:calc(28px*var(--s));white-space:nowrap;cursor:grab}
+.sb.run>.sb-b{box-shadow:0 0 0 3px #ffe066,0 0 14px #ffd23c}
+.sb.drag,.sb-rep.drag{z-index:20;cursor:grabbing;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.sb.drag .sb-b::before{--notch:transparent}
+.sb.new{animation:pop-in .3s ease-out}
+.sb-ghost{position:absolute;background:rgba(60,70,90,.28);outline:2px dashed rgba(60,70,90,.55);outline-offset:-2px;border-radius:6px;pointer-events:none;z-index:3}
+.bframe{position:absolute;border:3px dashed #8a4fd8;border-radius:14px;background:rgba(138,79,216,.07);pointer-events:none;color:#8a4fd8;font-weight:800;font-size:calc(13px*var(--s));padding:4px 10px}
+.bframe.ok{border-color:#1fa35a;border-style:solid;color:#1fa35a;background:rgba(31,163,90,.08)}
+.bnote{position:absolute;background:#fff6b3;border:1.5px solid #e2cf55;border-radius:6px;padding:6px 10px;color:#5e5219;font-weight:600;font-size:calc(13px*var(--s));white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12);animation:pop-in .2s ease-out}
+.bmenu{position:absolute;z-index:30;background:#fff;color:#1b1f27;border:1px solid #c3cad6;border-radius:8px;box-shadow:0 8px 26px rgba(0,0,0,.3);padding:5px;min-width:calc(150px*var(--s));font:600 calc(15px*var(--s))/1.2 Nunito,"Segoe UI",system-ui,sans-serif;animation:pop-in .12s ease-out}
+.bmenu div{padding:7px 14px;border-radius:5px;white-space:nowrap;cursor:pointer}.bmenu div:hover{background:#e3effb}.bmenu div.cur{font-weight:900}
+.bmenu.dd div::before{content:"✓ ";visibility:hidden}.bmenu.dd div.cur::before{visibility:visible}
+.sb.shake,.sb-num.shake,.sb-dd.shake{animation:shake .35s}
+.ib{display:inline-block;border-radius:6px;color:#fff;font:800 13px Nunito,sans-serif;padding:7px 10px;margin:2px}
 @media(max-width:600px){.iex{display:none}}
 @media(max-width:600px){.top .bigmouse{display:none}#pressed{display:none}.helpbar svg{width:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -393,7 +448,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
   <header class="top">
     <div>
       <h1>Maus-Training</h1>
-      <p>Übe Schritt für Schritt: die Maus bewegen, links klicken, rechts klicken, doppelklicken, ziehen und mit dem Mausrad scrollen. Danach entscheidest du am echten Bildschirm selbst, welcher Klick passt. Sammle in jedem Level bis zu drei Sterne!</p>
+      <p>Übe Schritt für Schritt: die Maus bewegen, links klicken, rechts klicken, doppelklicken, ziehen und mit dem Mausrad scrollen. Danach entscheidest du am echten Bildschirm selbst, welcher Klick passt, und baust zum Schluss ein Programm aus Blöcken wie bei Scratch. Sammle in jedem Level bis zu drei Sterne!</p>
     </div>
     <svg class="bigmouse" viewBox="0 0 120 180"><use href="#mouse"/></svg>
   </header>
@@ -445,7 +500,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
     <h2 id="iTitle"></h2>
     <div id="iRows"></div>
     <div class="merk" id="iMerk"></div>
-    <p class="exc"><b>Gut zu wissen:</b> Das sind die Regeln für die normale Einstellung von Windows. Manche Programme oder Einstellungen funktionieren anders – zum Beispiel kann man einstellen, dass schon ein Klick öffnet. Wenn etwas anders reagiert, frag nach!</p>
+    <p class="exc" id="iExc"><b>Gut zu wissen:</b> Das sind die Regeln für die normale Einstellung von Windows. Manche Programme oder Einstellungen funktionieren anders – zum Beispiel kann man einstellen, dass schon ein Klick öffnet. Wenn etwas anders reagiert, frag nach!</p>
     <p id="iNote"></p>
     <div class="actions"><button class="primary" id="iGo">Los geht’s!</button></div>
   </div>
@@ -481,12 +536,14 @@ const LEVELS=[
  {name:'Windows-Desktop',type:'scene',scenes:['desk'],count:12,mouse:'col',desc:'Keine Farben mehr! Doppelklick, einfacher Klick oder Rechtsklick? Du entscheidest.'},
  {name:'Datei-Explorer',type:'scene',scenes:['ex'],count:12,mouse:'col',desc:'Ordner öffnen, Dateien markieren, umbenennen: Welcher Klick ist richtig?'},
  {name:'Im Browser',type:'scene',scenes:['br'],count:12,mouse:'col',desc:'Links, Tabs und lange Seiten: Wann reicht ein Klick, wann scrollst du, wann drückst du das Mausrad?'},
- {name:'Klick-Profi',type:'scene',scenes:['desk','ex','br'],count:15,mouse:'col',desc:'Desktop, Explorer und Browser gemischt. Zeig, dass du jeden Klick kennst!'}
+ {name:'Klick-Profi',type:'scene',scenes:['desk','ex','br'],count:15,mouse:'col',desc:'Desktop, Explorer und Browser gemischt. Zeig, dass du jeden Klick kennst!'},
+ {name:'Programmier-Blöcke',type:'blocks',count:12,mouse:'needL',desc:'Wie bei Scratch: Blöcke ziehen und einrasten, Zahlen ändern, ganze Stapel verschieben und Blöcke wieder löschen.'}
 ];
 const HINT={hover:'Bewege die Maus auf den Ballon. Du musst nicht klicken!',
  L:'Klicke mit der LINKEN Maustaste (Zeigefinger).',R:'Klicke mit der RECHTEN Maustaste (Mittelfinger).',
  mix:'Blau = linke Taste · Orange = rechte Taste',dbl:'Doppelklick: zweimal schnell links klicken. Maus dabei stillhalten!',
  drag:'Linke Taste gedrückt halten, Datei in den Ordner ziehen, dann loslassen.',scroll:'Drehe das Mausrad, bis du den Stern siehst. Dann klicke ihn mit links an.',prec:'Genau hinzeigen, dann klicken – und die Maus beim Klicken stillhalten!',master:'Schnell sein! Achte auf die Farben.',M:'Lila Kreis: Drücke das MAUSRAD einmal nach unten – wie eine Taste. Nicht drehen!',W:'Lila Ring: Zeige auf den Ring und DREHE das Mausrad, bis der Ring voll ist. Nicht klicken!',tiny:'Winziges Ziel! Genau hinzeigen und mit der LINKEN Taste klicken.',
+ blocks:'Ziehe die Blöcke mit gedrückter linker Taste.',
  scene:'Jetzt zeigt dir keine Farbe mehr, welcher Klick gebraucht wird. Lies die Aufgabe und überlege selbst!'};
 const SIZES={gross:120,mittel:90,klein:64};
 const DBL_MS=500; // wie die Standardeinstellung von Windows: zweiter Klick spätestens 0,5 s nach dem ersten
@@ -546,7 +603,7 @@ function saveSettings(){saved.size=settings.size;saved.sound=settings.sound;stor
 function startLevel(i){
   stopGame();
   const L=LEVELS[i];
-  S={i,L,ek:{},deck:L.type==='scene'?sceneDeck(L):null,scene:null,task:null,pend:null,ctx:null,hits:0,wrong:0,miss:0,missed:0,slow:0,slip:0,edge:0,start:performance.now(),target:null,folder:null,timer:null,drag:null,dbl:0,dblT:null,done:false,
+  S={i,L,ek:{},deck:L.type==='scene'?sceneDeck(L):null,scene:null,task:null,pend:null,ctx:null,hits:0,wrong:0,miss:0,missed:0,slow:0,slip:0,edge:0,split:0,b:null,start:performance.now(),target:null,folder:null,timer:null,drag:null,dbl:0,dblT:null,done:false,
      size:SIZES[settings.size]*(L.type==='master'?.85:1)};
   $('menu').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');
   $('lvName').textContent=`Level ${i+1}: ${L.name}`;
@@ -555,8 +612,9 @@ function startLevel(i){
   for(const s of leg.querySelectorAll('[data-k]'))s.classList.toggle('hidden',L.type!=='master');
   setMouse(L.mouse);setHint(HINT[L.type]);updateHud();
   S.clock=setInterval(updateTime,250);
-  $('rulesBtn').classList.toggle('hidden',L.type!=='scene');$('drill').classList.toggle('hidden',L.type!=='scene');$('hintTip').classList.add('hidden');$('intro').classList.add('hidden');
+  $('rulesBtn').classList.toggle('hidden',L.type!=='scene'&&L.type!=='blocks');$('drill').classList.toggle('hidden',L.type!=='scene');$('hintTip').classList.add('hidden');$('intro').classList.add('hidden');
   if(L.type==='scene'){renderScene(S.deck[0].sc);showIntro(true);return}
+  if(L.type==='blocks'){buildBlocks();showIntro(true);return}
   if(L.type==='scroll')buildScroll();
   const run=S;setTimeout(()=>{if(S===run)spawn()},450);
 }
@@ -564,13 +622,13 @@ function stopGame(){if(!S)return;S.done=true;if(S.pend)clearTimeout(S.pend.timer
 $('backBtn').addEventListener('click',()=>{$('intro').classList.add('hidden');stopGame();S=null;showMenu()});
 function showMenu(){$('game').classList.add('hidden');$('result').classList.add('hidden');$('menu').classList.remove('hidden');renderMenu()}
 
-function updateTime(){tickClock();if(!S||(S.L.type==='scene'&&!S.begun))return;const t=Math.floor((performance.now()-S.start)/1000);$('sTime').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function updateTime(){tickClock();if(!S||((S.L.type==='scene'||S.L.type==='blocks')&&!S.begun))return;const t=Math.floor((performance.now()-S.start)/1000);$('sTime').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function updateHud(){const done=S.hits+S.missed;$('sHits').textContent=done+'/'+S.L.count;
   $('sErr').textContent=S.wrong+S.miss+S.missed;$('progBar').style.width=(done/S.L.count*100)+'%'}
 function setMouse(cls){$('helpMouse').setAttribute('class',cls)}
 function setHint(t,err){const h=$('hint');h.textContent=t;h.classList.toggle('err',!!err);h.classList.remove('ok');clearTimeout(hintTimer);
-  if(err)hintTimer=setTimeout(()=>{if(S)setHint(curHint())},S&&S.L.type==='scene'?5500:2600)}
-function curHint(){const t=S.L.type;if(t==='scene')return sceneHint();if(t==='scroll'||t==='prec')return S.hintNow||HINT[t];if(t==='master'&&S.target)return HINT[S.target.classList.contains('tiny')?'tiny':S.target.dataset.kind]||HINT.master;return HINT[t]}
+  if(err)hintTimer=setTimeout(()=>{if(S)setHint(curHint())},S&&(S.L.type==='scene'||S.L.type==='blocks')?5500:2600)}
+function curHint(){const t=S.L.type;if(t==='scene')return sceneHint();if(t==='scroll'||t==='prec'||t==='blocks')return S.hintNow||HINT[t];if(t==='master'&&S.target)return HINT[S.target.classList.contains('tiny')?'tiny':S.target.dataset.kind]||HINT.master;return HINT[t]}
 
 function randPos(w,h,pad,avoid){
   const W=area.clientWidth,H=area.clientHeight;let best=null,bd=-1;
@@ -587,6 +645,7 @@ const FOLDER_SVG='<svg viewBox="0 0 120 96"><path d="M6 14a6 6 0 0 1 6-6h30l10 1
 function spawn(){
   if(!S||S.done)return;
   if(S.L.type==='scene'){sceneTask();return}
+  if(S.L.type==='blocks'){bTask();return}
   if(S.L.type==='scroll'){scrollTask();return}
   if(S.L.type==='prec'){precTask();return}
   const t=S.L.type,sz=S.size;
@@ -657,6 +716,7 @@ area.addEventListener('mousedown',e=>{
   e.preventDefault();if(!S||S.done)return;
   const btn=e.button===0?'L':e.button===2?'R':'M',p=rel(e);
   if(S.L.type==='scene'){sceneDown(e,btn,p);return}
+  if(S.L.type==='blocks'){blkDown(e,btn,p);return}
   if(S.L.type==='scroll'){scrollDown(e,btn,p);return}
   if(S.L.type==='prec'){precDown(e,btn,p);return}
   const t=e.target.closest('.target,.t-drag');const cur=S.target;
@@ -1011,6 +1071,253 @@ function precOk(){
   setHint(res.hint||'Treffer!');$('hint').classList.add('ok');
   S.target=null;S.path=null;S.hits++;burst(x,y,'#1fa35a');sHit();floatText(res.msg||'Treffer!',x,y-30,'good');updateHud();next();
 }
+/* ---------- Programmier-Blöcke: ziehen, einrasten, Zahlen ändern, Stapel, löschen (erinnert an Scratch, eigene Gestaltung) ---------- */
+const BCAT={ev:['Ereignisse','#e6a91a','#bf8a0c'],mo:['Bewegung','#4a7fe0','#3563bd'],lo:['Aussehen','#9a66e0','#7a49bf'],ct:['Steuerung','#f08a24','#c96d12'],op:['Operatoren','#4cb96a','#36944f']};
+const BT={flag:{c:'ev',h:'Wenn <span class="sb-go">▶</span> angeklickt',hat:1},move:{c:'mo',h:'gehe {n:10} Schritte'},turn:{c:'mo',h:'drehe dich um {n:15} Grad'},
+  color:{c:'lo',h:'wechsle zur Farbe {d:blau}'},say:{c:'lo',h:'sage {t:Hallo!}'},wait:{c:'ct',h:'warte {n:1} Sekunden'}};
+const BL={flag:'Wenn ▶ angeklickt',move:'gehe 10 Schritte',turn:'drehe dich um 15 Grad',color:'wechsle zur Farbe',wait:'warte 1 Sekunden',say:'sage Hallo!',rand:'🎲 Zufallszahl'};
+const BCOL={blau:'#3f7fe8',rot:'#e0413a',grün:'#1fa35a',gelb:'#f0b400',lila:'#8a4fd8'};
+const BFULL=['flag','move','color','turn'];
+const BOT_SVG='<svg viewBox="0 0 100 100"><path d="M50 10v12" stroke="#5a6478" stroke-width="3"/><circle cx="50" cy="9" r="6" fill="#ffbf3c"/><rect x="18" y="22" width="64" height="62" rx="24" fill="currentColor"/><circle cx="39" cy="47" r="9" fill="#fff"/><circle cx="63" cy="47" r="9" fill="#fff"/><circle cx="42" cy="48" r="4" fill="#1b1f27"/><circle cx="66" cy="48" r="4" fill="#1b1f27"/><path d="M39 65q12 9 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+function bMake(t){
+  if(t==='rand'){const r=document.createElement('div');r.className='sb-rep';r.dataset.t='rand';r.textContent='🎲 Zufallszahl';return r}
+  const T=BT[t],el=document.createElement('div');el.className='sb'+(T.hat?' hat':'');el.dataset.t=t;
+  el.style.setProperty('--c',BCAT[T.c][1]);el.style.setProperty('--d',BCAT[T.c][2]);
+  el.innerHTML='<div class="sb-b">'+T.h.replace(/\{([ndt]):([^}]+)\}/g,(m,k,v)=>k==='d'?`<span class="sb-dd" data-v="${v}">${v} <i>▾</i></span>`:`<span class="sb-num${k==='t'?' txt':''}" data-v="${v}"><span>${v}</span></span>`)+'</div><div class="sb-n"></div>';
+  return el}
+const bNext=el=>el.querySelector(':scope>.sb-n>.sb');
+function bChain(top){const a=[];for(let b=top;b;b=bNext(b))a.push(b);return a}
+const bSlot=el=>el.querySelector(':scope>.sb-b>.sb-num');
+const bAll=t=>[...S.b.sa.querySelectorAll(t==='rand'?'.sb-rep':'.sb'+(t?`[data-t="${t}"]`:''))];
+function bFlagTop(){let best=null;for(const f of S.b.sa.querySelectorAll(':scope>.sb[data-t="flag"]'))if(!best||bChain(f).length>bChain(best).length)best=f;return best}
+function bSeq(want,exact){const top=bFlagTop();if(!top)return false;const c=bChain(top).map(b=>b.dataset.t);
+  return want.every((t,k)=>c[k]===t)&&(!exact||c.length===want.length)}
+const bIn=(t)=>{const top=bFlagTop();return top?bChain(top).find(b=>b.dataset.t===t):null};
+function buildBlocks(){
+  area.innerHTML='';const w=document.createElement('div');w.className='bw';w.style.setProperty('--s',SCALE[settings.size]);
+  w.innerHTML=`<div class="bpal"></div><div class="bsa"><div class="bsa-lab">Skriptbereich</div></div><div class="bst"><div class="bst-bar"><div class="bflag" title="Start">▶</div><div class="bstop" title="Stopp">■</div></div><div class="bstage"><div class="bsprite">${BOT_SVG}</div></div><div class="bst-info"></div></div>`;
+  area.appendChild(w);const pal=w.querySelector('.bpal');
+  for(const[c,ts]of[['ev',['flag']],['mo',['move','turn']],['lo',['color','say']],['ct',['wait']],['op',['rand']]]){
+    pal.insertAdjacentHTML('beforeend',`<h5><i style="--c:${BCAT[c][1]}"></i>${BCAT[c][0]}</h5>`);for(const t of ts)pal.appendChild(bMake(t))}
+  pal.insertAdjacentHTML('beforeend','<div class="btrash">🗑 Hier loslassen = löschen</div>');
+  S.b={w,pal,sa:w.querySelector('.bsa'),sprite:w.querySelector('.bsprite'),info:w.querySelector('.bst-info'),flag:w.querySelector('.bflag'),
+    n:pick([30,50,80]),col:pick(['rot','grün','gelb']),px:50,rot:0,color:'blau',say:null};
+  bPaint();
+}
+function bPaint(){const B=S.b;B.sprite.style.left=B.px+'%';B.sprite.style.rotate=B.rot+'deg';B.sprite.style.color=BCOL[B.color]||BCOL.blau;
+  B.info.innerHTML=`Figur »Flitzi«<br>Farbe: ${B.color} · gedreht: ${((B.rot%360)+360)%360}°`}
+/* Aufgaben – sie bauen nacheinander ein kleines Programm */
+const BTASK=[
+ {h:()=>'Ziehe den gelben Block »Wenn ▶ angeklickt« aus der Palette links in den Skriptbereich: Linke Taste festhalten, ziehen, loslassen.',
+  chk:()=>!!bFlagTop(),ok:'Der erste Block liegt im Skriptbereich! Aus der Palette bekommst du immer eine neue Kopie.',want:'flag'},
+ {h:()=>'Ziehe »gehe 10 Schritte« genau unter den gelben Block. Erscheint ein grauer Schatten darunter, lass los – dann rastet er ein.',
+  chk:()=>bSeq(['flag','move']),ok:'Eingerastet! Die beiden Blöcke hängen jetzt zusammen.',want:'move',under:'flag'},
+ {h:()=>'Hänge »wechsle zur Farbe blau« unter »gehe 10 Schritte«. Achte auf den grauen Schatten!',chk:()=>bSeq(['flag','move','color']),ok:'Eingerastet!',want:'color',under:'move'},
+ {h:()=>'Hänge »drehe dich um 15 Grad« ganz unten an das Skript.',chk:()=>bSeq(BFULL),ok:'Super! Dein Skript hat jetzt vier Blöcke.',want:'turn',under:'color'},
+ {full:1,h:B=>`Ändere die Zahl in »gehe 10 Schritte« auf ${B.n}: Klicke genau in das kleine weiße Feld mit der 10 und tippe dann ${B.n}.`,
+  chk:()=>{const m=bIn('move');return!!m&&bSlot(m).dataset.v===String(S.b.n)},ok:B=>`Richtig! Jetzt geht die Figur ${B.n} Schritte.`},
+ {full:1,h:B=>`Ändere die Farbe auf ${B.col}: Klicke auf das kleine ▾ im Block »wechsle zur Farbe« und wähle in der Liste »${B.col}«.`,
+  chk:()=>{const c=bIn('color');return!!c&&c.querySelector('.sb-dd').dataset.v===S.b.col},ok:B=>`Richtig! Die Figur wird ${B.col}.`},
+ {full:1,h:()=>'Ziehe den grünen, runden Block »🎲 Zufallszahl« in das weiße Feld von »drehe dich um 15 Grad«. Lass los, wenn das Feld gelb leuchtet.',
+  chk:()=>{const t=bIn('turn');return!!t&&!!bSlot(t).querySelector('.sb-rep')},ok:'Eingesetzt! Jetzt dreht sich die Figur jedes Mal anders weit.'},
+ {full:1,h:()=>'Starte dein Programm: Klicke oben rechts über der Bühne auf den grünen ▶.',chk:()=>S.b.ran,ok:'Dein Programm läuft – die Figur geht, wechselt die Farbe und dreht sich!'},
+ {full:1,id:'frame',h:()=>'Verschiebe das ganze Skript in den lila Rahmen. Greif es am obersten, gelben Block – dann kommt alles mit.',setup:bFrame,
+  chk:()=>{const top=bFlagTop(),f=S.b.frame;if(!top||!f||!bSeq(BFULL))return false;const a=top.getBoundingClientRect(),r=f.getBoundingClientRect(),g=18;
+    return a.left>=r.left-g&&a.top>=r.top-g&&a.right<=r.right+g&&a.bottom<=r.bottom+g},ok:'Das ganze Skript ist mitgekommen, weil du ganz oben gegriffen hast!'},
+ {id:'split',h:()=>'Jetzt trennen: Greif »wechsle zur Farbe« und zieh ihn vom Skript weg. Alles, was darunter hängt, kommt mit.',
+  chk:()=>{const c=bAll('color')[0];return!!c&&c.parentNode===S.b.sa&&bSeq(['flag','move'],true)},ok:'Getrennt! Wer in der Mitte greift, nimmt alles darunter mit.'},
+ {id:'del',h:()=>'Lösche den abgetrennten Teil: Zieh ihn nach links zurück in die Blockpalette und lass ihn dort los.',chk:()=>!bAll('color').length&&!bAll('turn').length,
+  ok:'Gelöscht! Was du in die Palette zurückziehst, ist weg.'},
+ {id:'ctx',m:'needR',h:()=>'Da liegt noch ein einzelner Block »warte 1 Sekunden«. Lösche ihn auf dem zweiten Weg: Rechtsklick auf den Block, dann im Menü »Block löschen« wählen.',setup:bStray,
+  chk:()=>!bAll('wait').length&&S.b.ctxDel,ok:'Gelöscht! Rechtsklick → »Block löschen« – so geht es auch.'}
+];
+const bTxt=(v,B)=>typeof v==='function'?v(B):v;
+function bTask(){
+  const B=S.b,T=BTASK[S.hits];if(!T)return;B.busy=false;
+  for(const f of B.sa.querySelectorAll('.bframe'))f.remove();B.frame=null;
+  if(T.setup)T.setup();
+  setMouse(T.m||'needL');bHint();
+}
+function bHint(){const B=S.b,T=BTASK[S.hits];if(!T)return;
+  S.hintNow=T.full&&!bSeq(BFULL)?'Dein Skript ist nicht mehr ganz. Bau es wieder zusammen: »Wenn ▶ angeklickt«, darunter »gehe … Schritte«, »wechsle zur Farbe …« und »drehe dich um … Grad«.':bTxt(T.h,B);
+  if(!$('hint').classList.contains('err'))setHint(S.hintNow)}
+function bCheck(){
+  const B=S.b,T=BTASK[S.hits];if(!T||B.busy||!T.chk())return false;
+  B.busy=true;if(B.edit){B.edit.classList.remove('edit','all');B.edit=null}
+  S.hits++;burst(mouse.x,mouse.y,'#1fa35a');sHit();floatText('Richtig!',mouse.x,mouse.y-30,'good');updateHud();
+  if(B.frame)B.frame.classList.add('ok');
+  clearTimeout(hintTimer);const h=$('hint');h.textContent=bTxt(T.ok,B);h.classList.remove('err');h.classList.add('ok');
+  const run=S;setTimeout(()=>{if(S!==run||S.done)return;if(S.hits>=S.L.count)finish();else bTask()},2200);
+  return true}
+function bMiss(msg){S.miss++;sMiss();floatText('Daneben',mouse.x,mouse.y,'bad');setHint(msg,true);updateHud()}
+function bFrame(){
+  const B=S.b,top=bFlagTop(),sr=B.sa.getBoundingClientRect();if(!top)return;
+  const a=top.getBoundingClientRect(),fw=a.width+70,fh=a.height+60,ax=a.left-sr.left,ay=a.top-sr.top;let best=null,bd=-Infinity;
+  for(let k=0;k<40;k++){const x=10+Math.random()*Math.max(0,sr.width-fw-20),y=30+Math.random()*Math.max(0,sr.height-fh-40);
+    const d=Math.max(ax-(x+fw),x-(ax+a.width),ay-(y+fh),y-(ay+a.height));if(d>bd){bd=d;best={x,y}}if(d>40)break}
+  const f=document.createElement('div');f.className='bframe';f.style.cssText=`left:${best.x}px;top:${best.y}px;width:${fw}px;height:${fh}px`;f.textContent='Hierher!';B.sa.appendChild(f);B.frame=f}
+function bStray(){const B=S.b,el=bMake('wait');el.classList.add('new');B.sa.appendChild(el);B.ctxDel=false;
+  const sr=B.sa.getBoundingClientRect(),top=bFlagTop(),a=top?top.getBoundingClientRect():null;
+  let x=sr.width-el.offsetWidth-30,y=sr.height-el.offsetHeight-40;if(a&&a.right-sr.left>x-10&&a.bottom-sr.top>y-10){x=20;y=sr.height-el.offsetHeight-30}
+  el.style.left=Math.max(10,x)+'px';el.style.top=Math.max(30,y)+'px'}
+/* Maus: drücken, ziehen, loslassen */
+function blkDown(e,btn,p){
+  const B=S.b,t=e.target,mi=t.closest('.bmenu div');
+  if(B.menu&&!mi)bCloseMenu();
+  if(mi){if(btn==='L')B.menu.pick(mi.dataset.k);return}
+  if(B.edit&&!t.closest('.sb-num.edit'))bEndEdit();
+  if(btn==='M'){floatText('Das Mausrad brauchst du hier nicht.',p.x,p.y,'info');return}
+  const inPal=!!t.closest('.bpal'),blk=t.closest('.sb,.sb-rep');
+  if(btn==='R'){
+    if(blk&&!inPal)bCtxBlock(blk,p);else if(!blk&&t.closest('.bsa'))bCtxArea(p);
+    else if(BTASK[S.hits]&&BTASK[S.hits].id==='ctx')floatText('Rechtsklick auf den Block »warte«!',p.x,p.y,'info');
+    return}
+  if(t.closest('.bflag')){bRun(bFlagTop(),true);return}
+  if(t.closest('.bstop')){B.stop=true;return}
+  const num=t.closest('.sb-num'),dd=t.closest('.sb-dd');
+  if(!inPal&&num&&!num.classList.contains('has')){bEdit(num);return}
+  if(!inPal&&dd){bDD(dd);return}
+  if(blk)B.press={el:blk,x:e.clientX,y:e.clientY,inPal};
+}
+function bOverPal(e){return e.clientX<S.b.pal.getBoundingClientRect().right}
+function bStartDrag(e){
+  const B=S.b,pr=B.press;B.press=null;let el=pr.el;const wr=B.w.getBoundingClientRect(),r=el.getBoundingClientRect();
+  let split=null;
+  if(pr.inPal)el=bMake(el.dataset.t);
+  else{const par=el.parentNode;if(par.classList.contains('sb-n'))split=par.parentNode;
+    if(par.classList.contains('sb-num')){B.w.appendChild(el);par.classList.remove('has');par.innerHTML=`<span>${par.dataset.v}</span>`}}
+  el.classList.add('drag');el.classList.remove('new');B.w.appendChild(el);el.style.left=r.left-wr.left+'px';el.style.top=r.top-wr.top+'px';
+  B.drag={el,dx:pr.x-r.left,dy:pr.y-r.top,fromPal:pr.inPal,split};
+  const T=BTASK[S.hits];
+  if(split&&T&&T.id==='frame'&&!B.busy){S.split++;S.miss++;sMiss();updateHud();
+    setHint(`Du hast in der Mitte gegriffen – darum kommt nur der untere Teil mit! Häng ihn wieder unter »${{flag:'Wenn ▶ angeklickt',move:'gehe … Schritte',color:'wechsle zur Farbe …'}[split.dataset.t]||BL[split.dataset.t]}« und greif dann den obersten, gelben Block.`,true)}
+  bMoveDrag(e);
+}
+function bMoveDrag(e){
+  const B=S.b,d=B.drag,wr=B.w.getBoundingClientRect();d.el.style.left=e.clientX-wr.left-d.dx+'px';d.el.style.top=e.clientY-wr.top-d.dy+'px';
+  B.pal.classList.toggle('del',bOverPal(e));
+  if(d.el.classList.contains('sb-rep')){let slot=null;
+    if(!bOverPal(e))for(const s of B.sa.querySelectorAll('.sb-num:not(.has):not(.txt)')){const r=s.getBoundingClientRect();
+      if(e.clientX>r.left-14&&e.clientX<r.right+14&&e.clientY>r.top-14&&e.clientY<r.bottom+14){slot=s;break}}
+    if(B.slot!==slot){if(B.slot)B.slot.classList.remove('drop');B.slot=slot;if(slot)slot.classList.add('drop')}return}
+  let tgt=null;
+  if(!d.el.classList.contains('hat')&&!bOverPal(e)){const a=d.el.querySelector('.sb-b').getBoundingClientRect(),lim=36*SCALE[settings.size];let bd=lim;
+    for(const b of B.sa.querySelectorAll('.sb')){const r=b.querySelector(':scope>.sb-b').getBoundingClientRect();
+      const dist=Math.hypot(a.left-r.left,a.top-r.bottom);if(dist<bd){bd=dist;tgt=b}}}
+  if(tgt!==B.snap){bGhostOff();B.snap=tgt;
+    if(tgt){const g=document.createElement('div');g.className='sb-ghost';const a=d.el.querySelector('.sb-b');
+      g.style.cssText=`position:relative;width:${a.offsetWidth}px;height:${a.offsetHeight}px`;tgt.querySelector(':scope>.sb-n').prepend(g);B.ghost=g}}
+}
+function bGhostOff(){const B=S.b;if(B.ghost){B.ghost.remove();B.ghost=null}}
+function bPlace(el){const B=S.b,sr=B.sa.getBoundingClientRect(),r=el.getBoundingClientRect();B.sa.appendChild(el);
+  el.style.left=Math.max(4,Math.min(r.left-sr.left,sr.width-60))+'px';el.style.top=Math.max(4,Math.min(r.top-sr.top,sr.height-40))+'px'}
+function bDrop(e){
+  const B=S.b,d=B.drag,el=d.el,t=el.dataset.t;B.drag=null;B.pal.classList.remove('del');el.classList.remove('drag');
+  const tgt=B.snap;B.snap=null;bGhostOff();const slot=B.slot;B.slot=null;if(slot)slot.classList.remove('drop');
+  if(bOverPal(e)){el.remove();if(!d.fromPal)tone(300,.12,'triangle',.08);bAfter({t,del:true,fromPal:d.fromPal});return}
+  if(slot){slot.classList.add('has');slot.innerHTML='';slot.appendChild(el);el.style.left=el.style.top='';tone(520,.08);bAfter({t,slot:slot.closest('.sb').dataset.t});return}
+  if(tgt){const n=tgt.querySelector(':scope>.sb-n'),old=bNext(tgt);n.appendChild(el);el.style.left=el.style.top='';
+    if(old)bChain(el).pop().querySelector(':scope>.sb-n').appendChild(old);tone(520,.08);bAfter({t,snap:tgt.dataset.t,split:d.split,fromPal:d.fromPal});return}
+  bPlace(el);bAfter({t,loose:true,fromPal:d.fromPal,split:d.split});
+}
+function bAfter(i){
+  if(bCheck())return;const T=BTASK[S.hits],B=S.b;if(!T||B.busy)return;
+  if(T.want){
+    if(i.del)return;
+    if(i.t===T.want){if(i.loose)bMiss(T.under?`Fast! Lass den Block erst los, wenn direkt unter »${BL[T.under]}« ein grauer Schatten zu sehen ist.`:'Lass den Block rechts im Skriptbereich los.');
+      else if(i.snap)bMiss(`Eingerastet – aber an der falschen Stelle. Er gehört direkt unter »${BL[T.under]}«. Zieh ihn dorthin.`)}
+    else if(i.fromPal)bMiss(`Das ist »${BL[i.t]}«. Du brauchst »${BL[T.want]}«. Den falschen Block ziehst du einfach zurück in die Palette.`);
+    else bHint();
+    return}
+  if(S.hits===6&&i.t==='rand'&&!i.del){bMiss(i.slot?`Das war das Feld von »${BL[i.slot]}«. Zieh die Zufallszahl wieder heraus und in das Feld von »drehe dich um 15 Grad«.`:'Lass die Zufallszahl genau über dem weißen Feld los – es leuchtet dann gelb.');return}
+  if(T.id==='frame'&&!i.split&&i.t==='flag'&&bSeq(BFULL)){setHint('Noch nicht ganz im Rahmen – zieh das Skript ein Stück weiter hinein.',true);return}
+  if(T.id==='split'){if(i.t==='turn')bMiss('Das war nur »drehe dich um … Grad«. Häng ihn wieder unten an und greif den Block »wechsle zur Farbe«.');
+    else if(i.t==='flag')setHint('Du hast das ganze Skript bewegt. Greif in der Mitte: beim Block »wechsle zur Farbe«.',true);
+    else if(i.t==='move')bMiss('Das war »gehe … Schritte« – er muss am gelben Block bleiben. Häng ihn wieder an und greif »wechsle zur Farbe«.');
+    return}
+  if(T.id==='del'){if(!i.del&&(i.t==='color'||i.t==='turn'))setHint('Ganz nach LINKS ziehen, bis die Palette rot wird – dann loslassen.',true);
+    else if(i.del&&bAll('turn').length)setHint('Jetzt fehlt noch »drehe dich um … Grad«: auch in die Palette ziehen.',true);return}
+  if(T.id==='ctx'&&i.t==='wait'&&i.del&&!i.ctx){ // per Ziehen gelöscht – richtig, aber diesmal üben wir den Rechtsklick
+    setHint('Gelöscht – so geht es auch! Diesmal üben wir aber den zweiten Weg: Rechtsklick auf den Block, dann »Block löschen«.',true);setTimeout(()=>{if(S&&S.b===B&&!B.busy&&!bAll('wait').length)bStray()},600);return}
+  bHint();
+}
+/* Zahlenfeld anklicken und tippen */
+function bEdit(num){const B=S.b;if(B.edit===num)return;bEndEdit();B.edit=num;num.classList.add('edit','all');tone(700,.05)}
+function bEndEdit(){const B=S.b,n=B&&B.edit;if(!n)return;B.edit=null;n.classList.remove('edit','all');
+  if(n.dataset.v===''){n.dataset.v='0';n.firstChild.textContent='0'}
+  if(bCheck())return;const T=BTASK[S.hits];
+  if(S.hits===4&&!B.busy&&T){const m=bIn('move');if(m&&bSlot(m)===n)bMiss(`Da steht jetzt ${n.dataset.v}. Klicke nochmal in das Feld und tippe ${B.n}.`)}}
+window.addEventListener('keydown',e=>{
+  const B=S&&!S.done&&S.b;if(!B||!B.edit)return;e.preventDefault();e.stopImmediatePropagation();
+  const n=B.edit;if(e.key==='Enter'||e.key==='Escape'||e.key==='Tab'){bEndEdit();return}
+  let v=n.classList.contains('all')?'':n.dataset.v;
+  if(e.key==='Backspace'||e.key==='Delete')v=v.slice(0,-1);else if(e.key.length===1&&(n.classList.contains('txt')||/[0-9]/.test(e.key)))v+=e.key;else return;
+  if(v.length>8)return;n.classList.remove('all');n.dataset.v=v;n.firstChild.textContent=v;tone(880,.03,'sine',.05);bCheck();
+});
+/* Aufklapplisten und Rechtsklick-Menüs */
+function bCloseMenu(){const B=S.b;if(B.menu){B.menu.remove();B.menu=null}}
+function bMenu(x,y,items,onPick,dd,cur){
+  const B=S.b;bCloseMenu();const m=document.createElement('div');m.className='bmenu'+(dd?' dd':'');
+  m.innerHTML=items.map(k=>`<div data-k="${k}"${k===cur?' class="cur"':''}>${k}</div>`).join('');B.w.appendChild(m);
+  m.style.left=Math.max(4,Math.min(x,B.w.clientWidth-m.offsetWidth-6))+'px';m.style.top=Math.max(4,Math.min(y,B.w.clientHeight-m.offsetHeight-6))+'px';
+  m.pick=k=>{bCloseMenu();onPick(k)};B.menu=m}
+function bDD(dd){const B=S.b,wr=B.w.getBoundingClientRect(),r=dd.getBoundingClientRect();
+  bMenu(r.left-wr.left,r.bottom-wr.top+4,Object.keys(BCOL),k=>{dd.dataset.v=k;dd.firstChild.textContent=k+' ';tone(600,.06);
+    if(bCheck())return;if(S.hits===5&&dd.closest('.sb')===bIn('color'))bMiss(`Das ist »${k}«. Klicke nochmal auf ▾ und wähle »${B.col}«.`)},true,dd.dataset.v)}
+function bCtxBlock(blk,p){
+  const rep=blk.classList.contains('sb-rep');
+  bMenu(p.x+2,p.y+2,rep?['Duplizieren','Block löschen']:['Duplizieren','Kommentar hinzufügen','Block löschen'],k=>{
+    const B=S.b,t=blk.dataset.t,sr=B.sa.getBoundingClientRect(),r=blk.getBoundingClientRect();
+    if(k==='Block löschen'){
+      if(rep&&blk.parentNode.classList.contains('sb-num')){const s=blk.parentNode;s.classList.remove('has');s.innerHTML=`<span>${s.dataset.v}</span>`}
+      else if(!rep){const nx=bNext(blk),par=blk.parentNode;if(nx){if(par.classList.contains('sb-n'))par.appendChild(nx);else{B.sa.appendChild(nx);nx.style.left=blk.style.left;nx.style.top=blk.style.top}}}
+      blk.remove();tone(300,.12,'triangle',.08);if(t==='wait')B.ctxDel=true;bAfter({t,del:true,ctx:true});return}
+    if(BTASK[S.hits]&&BTASK[S.hits].id==='ctx'&&t==='wait')S.miss++,updateHud();
+    if(k==='Duplizieren'){const c=blk.cloneNode(true);c.classList.remove('run','shake');c.classList.add('new');B.sa.appendChild(c);
+      c.style.left=Math.min(r.left-sr.left+26,sr.width-80)+'px';c.style.top=Math.min(r.top-sr.top+26,sr.height-40)+'px';
+      const cx=BTASK[S.hits]&&BTASK[S.hits].id==='ctx'&&t==='wait';setHint(cx?'Das war »Duplizieren« – jetzt sind es zwei. Lösche beide: Rechtsklick, dann »Block löschen«.':'Dupliziert! Jetzt gibt es den Block zweimal.',cx);bAfter({t,dup:true});return}
+    const n=document.createElement('div');n.className='bnote';n.style.cssText='left:calc(100% + 16px);top:0';n.textContent='💬 Mein Kommentar';blk.appendChild(n);
+    if(BTASK[S.hits]&&BTASK[S.hits].id==='ctx'&&t==='wait')setHint('Das war »Kommentar hinzufügen«. Gesucht ist »Block löschen« – ganz unten im Menü.',true)})}
+function bCtxArea(p){bMenu(p.x+2,p.y+2,['Aufräumen','Kommentar hinzufügen'],k=>{const B=S.b,sr=B.sa.getBoundingClientRect(),wr=B.w.getBoundingClientRect();
+  if(k==='Aufräumen'){let y=36;for(const el of B.sa.querySelectorAll(':scope>.sb,:scope>.sb-rep')){el.style.left='20px';el.style.top=y+'px';y+=el.offsetHeight+24}tone(520,.08)}
+  else{const n=document.createElement('div');n.className='bnote';n.style.left=p.x-(sr.left-wr.left)+'px';n.style.top=p.y-(sr.top-wr.top)+'px';n.textContent='💬 Mein Kommentar';B.sa.appendChild(n)}
+  if(BTASK[S.hits]&&BTASK[S.hits].id==='ctx')setHint('Das war das Menü für die leere Fläche. Klicke mit RECHTS direkt auf den Block »warte«.',true);
+  bCheck()})}
+/* Klick ohne Ziehen: Block ausführen (wie bei Scratch) */
+function bClick(el,inPal){
+  const T=BTASK[S.hits],p=mouse;
+  if(!inPal&&T&&T.id==='ctx'&&el.dataset.t==='wait'){wrong('Ein Linksklick führt den Block nur aus. Zum Löschen brauchst du die RECHTE Taste: Rechtsklick, dann »Block löschen«.',p.x,p.y);return}
+  if(el.classList.contains('sb-rep')){floatText(String(1+Math.floor(Math.random()*100)),p.x,p.y-24,'info');return}
+  if(inPal){bRun(el,false,true);return}
+  let top=el;while(top.parentNode.classList.contains('sb-n'))top=top.parentNode.parentNode;
+  if(top.parentNode!==S.b.sa)return;bRun(top,false);
+}
+function bVal(b){const s=bSlot(b);if(!s)return 0;return s.querySelector('.sb-rep')?null:+s.dataset.v||0}
+function bRun(top,viaFlag,single){
+  const B=S.b;if(B.running)return;
+  if(!top){floatText('Kein Skript mit »Wenn ▶ angeklickt«',mouse.x-160,mouse.y+30,'info');return}
+  const chain=single?[top]:bChain(top),full=!single&&top===bFlagTop()&&bSeq(BFULL),run=S;let k=0;B.running=true;B.stop=false;if(viaFlag)B.flag.classList.add('on');
+  const step=()=>{if(S!==run||S.done)return;for(const c of chain)c.classList.remove('run');
+    if(k>=chain.length||B.stop){B.running=false;B.flag.classList.remove('on');B.say&&B.say.remove();B.say=null;if(full&&!B.stop){B.ran=true;bCheck()}return}
+    const c=chain[k++];if(!c.isConnected){step();return}if(!single)c.classList.add('run');setTimeout(step,bExec(c))};
+  step()}
+function bExec(c){const B=S.b,t=c.dataset.t,v=bVal(c);
+  if(t==='move'){const st=v===null?1+Math.floor(Math.random()*100):v;B.px+=st/4;while(B.px>85)B.px-=70;while(B.px<15)B.px+=70;bPaint();return 600}
+  if(t==='turn'){const g=v===null?1+Math.floor(Math.random()*360):v;B.rot+=g;bPaint();if(v===null)B.info.innerHTML+=`<br>🎲 Zufallszahl: ${g}`;return 650}
+  if(t==='color'){B.color=c.querySelector('.sb-dd').dataset.v;bPaint();return 450}
+  if(t==='say'){if(B.say)B.say.remove();B.say=document.createElement('div');B.say.className='bsay';B.say.textContent=bSlot(c).dataset.v||'…';B.sprite.parentNode.appendChild(B.say);return 1200}
+  if(t==='wait')return Math.min(3000,Math.max(0,(v===null?1:v)*1000))||200;
+  return 300}
+window.addEventListener('mousemove',e=>{
+  const B=S&&!S.done&&S.L.type==='blocks'&&S.b;if(!B)return;
+  if(B.press&&!B.drag){if(e.buttons===0){B.press=null;return}if(Math.hypot(e.clientX-B.press.x,e.clientY-B.press.y)>4)bStartDrag(e)}
+  else if(B.drag){if(e.buttons===0){bDrop(e);return}bMoveDrag(e)}
+});
+window.addEventListener('mouseup',e=>{
+  const B=S&&!S.done&&S.L.type==='blocks'&&S.b;if(!B||e.button!==0)return;
+  if(B.drag){bDrop(e);return}
+  if(B.press){const pr=B.press;B.press=null;bClick(pr.el,pr.inPal)}
+});
 /* ---------- Welcher Klick? Szenen wie Windows, Explorer und Browser (ohne Farbcode) ---------- */
 const PG=c=>`<svg viewBox="0 0 48 48"><path d="M11 3h20l10 10v31a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff" stroke="#8a97ad" stroke-width="2"/><path d="M31 3v10h10" fill="#e6ebf3" stroke="#8a97ad" stroke-width="2" stroke-linejoin="round"/>${c}</svg>`;
 const IC={
@@ -1347,23 +1654,31 @@ const RULES={
   ['L','Ein Klick links: alles andere','Markieren, Taskleiste, Start-Knopf, Seitenleiste, Fenster-Knöpfe – und im Browser alles.',['start','globe']],
   ['R','Rechtsklick: Menü mit Befehlen','Umbenennen, Löschen, Kopieren, Bild speichern … Den Befehl im Menü wählst du dann mit links.',['bin','img']],
    ['M','Mausrad: scrollen und neuer Tab','Rad drehen = auf langen Seiten nach unten oder oben. Rad drücken = Link in neuem Tab öffnen oder Tab schließen.',['leaf']]],
-   merk:'Merksatz: Öffnen auf dem Desktop und im Explorer = doppelt. Befehle = rechts. Scrollen und neuer Tab = Mausrad. Alles andere = einmal links.'}
+   merk:'Merksatz: Öffnen auf dem Desktop und im Explorer = doppelt. Befehle = rechts. Scrollen und neuer Tab = Mausrad. Alles andere = einmal links.'},
+ blocks:{title:'So arbeitest du mit Programmier-Blöcken',rows:[
+  ['G','Ziehen: festhalten – ziehen – loslassen','Zeige auf einen Block in der Palette links, halte die linke Taste gedrückt, zieh ihn in den Skriptbereich und lass dort los.',[IB('#e6a91a','Wenn ▶ angeklickt')]],
+  ['G','Einrasten: auf den grauen Schatten achten','Zieh den Block knapp unter einen anderen. Erscheint ein grauer Schatten, lass los – dann hängen die Blöcke zusammen.',[IB('#4a7fe0','gehe 10 Schritte')]],
+  ['L','Kleine Felder: genau zielen','In das weiße Zahlenfeld klicken und eine Zahl tippen. Auf das kleine ▾ klicken und aus der Liste wählen.',[IB('#9a66e0','Farbe blau ▾')]],
+  ['G','Ganzer Stapel = oberster Block','Greifst du den obersten Block, kommt alles mit. Greifst du in der Mitte, nimmst du nur diesen Block und alles darunter mit.',[]],
+  ['R','Löschen: zurück in die Palette oder Rechtsklick','Zieh den Block nach links in die Palette und lass los. Oder: Rechtsklick auf den Block, dann »Block löschen«.',[]]],
+  merk:'Merksatz: Ziehen = linke Taste festhalten. Grauer Schatten = loslassen. Ganzes Skript = oben greifen. Weg damit = in die Palette oder Rechtsklick.'}
 };
+function IB(c,t){return `<span class="ib" style="background:${c}">${t}</span>`}
 const MERK='Merksatz: Öffnen auf dem Desktop und im Explorer = doppelt. Befehle = rechts. Alles andere = einmal links.';
 function ruleMouse(a){const cls=a==='R'?'needR':a==='X'?'':a==='M'||a==='W'?'needW':'needL';
-  return `<div class="rm"><svg viewBox="0 0 120 180" class="${cls}">${MOUSE_SVG}</svg><b>${a==='D'?'2×':a==='X'?'✕':a==='W'?'↕':'1×'}</b></div>`}
+  return `<div class="rm"><svg viewBox="0 0 120 180" class="${cls}">${MOUSE_SVG}</svg><b>${a==='D'?'2×':a==='X'?'✕':a==='W'?'↕':a==='G'?'✊':'1×'}</b></div>`}
 function showIntro(first){
-  const sc=S.L.scenes.length>1?'mix':S.L.scenes[0],R=RULES[sc];
+  const bl=S.L.type==='blocks',sc=bl?'blocks':S.L.scenes.length>1?'mix':S.L.scenes[0],R=RULES[sc];$('iExc').classList.toggle('hidden',bl);
   $('iTitle').textContent=R.title;
-  $('iRows').innerHTML=R.rows.map(([a,h,p,ic])=>`<div class="irow ${a==='X'?'no':''}">${ruleMouse(a)}<div><h3>${h}</h3><p>${p}</p></div><div class="iex">${ic.map(i=>IC[i]).join('')}</div></div>`).join('');
+  $('iRows').innerHTML=R.rows.map(([a,h,p,ic])=>`<div class="irow ${a==='X'?'no':''}">${ruleMouse(a)}<div><h3>${h}</h3><p>${p}</p></div><div class="iex">${ic.map(i=>IC[i]||i).join('')}</div></div>`).join('');
   $('iMerk').textContent=R.merk||MERK;
-  $('iNote').textContent=first?(S.L.scenes.length>1?'Jetzt ohne Übungsaufgaben – zeig, was du kannst! Mit »Regeln« oben kannst du jederzeit nachsehen. Alles ist nur nachgebaut – du kannst nichts kaputt machen.':'Die ersten Aufgaben sind Übungen: Dort zeigt dir das Spiel, welcher Klick passt. Alles ist nur nachgebaut – du kannst nichts kaputt machen.'):'';
+  $('iNote').textContent=first?(bl?'Das sieht aus wie bei Scratch, ist aber nur eine Übung – du kannst nichts kaputt machen. Die Aufgabe steht immer unten.':S.L.scenes.length>1?'Jetzt ohne Übungsaufgaben – zeig, was du kannst! Mit »Regeln« oben kannst du jederzeit nachsehen. Alles ist nur nachgebaut – du kannst nichts kaputt machen.':'Die ersten Aufgaben sind Übungen: Dort zeigt dir das Spiel, welcher Klick passt. Alles ist nur nachgebaut – du kannst nichts kaputt machen.'):'';
   $('iGo').textContent=first?'Los geht’s!':'Weiter';
   $('intro').classList.remove('hidden');
 }
 $('iGo').addEventListener('click',()=>{$('intro').classList.add('hidden');if(!S)return;
   if(!S.begun){S.begun=true;S.start=performance.now();const run=S;setTimeout(()=>{if(S===run)spawn()},300)}});
-$('rulesBtn').addEventListener('click',()=>{if(S&&S.L.type==='scene'&&!S.done)showIntro(false)});
+$('rulesBtn').addEventListener('click',()=>{if(S&&(S.L.type==='scene'||S.L.type==='blocks')&&!S.done)showIntro(false)});
 
 /* ---------- Ergebnis ---------- */
 function finish(){
@@ -1377,13 +1692,15 @@ function finish(){
   $('rStars').innerHTML=stars(st);
   $('rMsg').textContent=st===3?'Du bist ein echter Maus-Profi.':st===2?'Mit etwas Übung schaffst du drei Sterne.':'Probier es gleich nochmal – du wirst jedes Mal besser!';
   const sc=S.L.type==='scene';
-  const cells=[[S.hits,sc?'Richtig':'Treffer'],[S.wrong,sc?'Falscher Klick':'Falsche Taste'],[S.miss,'Daneben'],[Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'),'Zeit']];
+  const cells=[[S.hits,sc||S.L.type==='blocks'?'Richtig':'Treffer'],[S.wrong,sc?'Falscher Klick':'Falsche Taste'],[S.miss,'Daneben'],[Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'),'Zeit']];
   if(S.L.type==='master')cells.splice(3,0,[S.missed,'Zu langsam']);
+  if(S.L.type==='blocks')cells.splice(2,1,[S.miss-S.split,'Daneben'],[S.split,'Stapel getrennt']);
   if(S.L.type==='prec')cells.splice(2,1,[S.miss-S.slip-S.edge,'Daneben'],[S.slip,'Verrutscht'],[S.edge,'Rand berührt']);
   $('rStats').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
   let tip='Weiter so! Probier als Nächstes kleinere Ziele (oben im Menü).';
   if(S.L.type==='scroll')tip='Merke: Rad zu dir hin drehen = nach unten, von dir weg = nach oben. Mit Strg + Rad machst du alles größer oder kleiner.';
   if(S.L.type==='master')tip='Du kennst jetzt alle Maus-Griffe! Weiter geht es in Level 10: Dort zeigt dir keine Farbe mehr, welcher Klick richtig ist.';
+  if(S.L.type==='blocks')tip=S.split?'Tipp: Ein ganzes Skript verschiebst du immer am obersten Block. Greifst du in der Mitte, trennst du es.':'Merke: Ein Block rastet ein, wenn der graue Schatten erscheint. Löschen: zurück in die Palette ziehen oder Rechtsklick → »Block löschen«.';
   if(S.L.type==='prec')tip='Merke: Erst genau hinzeigen, dann klicken – und die Maus beim Drücken und Loslassen ganz stillhalten.';
   if(S.wrong>=2)tip='Tipp: Der Zeigefinger liegt auf der linken Taste, der Mittelfinger auf der rechten.';
   else if(S.slow>=2)tip='Tipp: Beim Doppelklick zweimal ganz schnell klicken und die Maus dabei nicht bewegen.';
