@@ -103,7 +103,9 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
 /* Ziele */
 .target{position:absolute;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Fredoka,sans-serif;font-weight:700;animation:pop-in .22s ease-out;box-shadow:0 6px 0 rgba(0,0,0,.18),inset 0 -8px 0 rgba(0,0,0,.12),inset 0 8px 14px rgba(255,255,255,.35)}
 .target .lab{font-size:.5em;line-height:.95;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.18)}.target .sub{display:block;font-size:.36em;margin-top:2px;font-family:Nunito,sans-serif;font-weight:800;opacity:.95}
-.t-L{background:var(--blue)}.t-R{background:var(--orange)}.t-dbl{background:var(--green)}
+.t-L{background:var(--blue)}.t-R{background:var(--orange)}.t-dbl{background:var(--green)}.t-M{background:var(--purple)}
+.t-W{background:conic-gradient(var(--purple) calc(var(--p,0)*1%),#c9b3ee 0);color:#fff}.t-W .lab{background:var(--purple);border-radius:50%;width:74%;height:74%;display:grid;place-content:center}
+.t-L.tiny{box-shadow:0 3px 0 rgba(0,0,0,.18),0 0 0 3px rgba(47,111,228,.25)}
 .t-dbl.half{box-shadow:0 0 0 8px rgba(31,163,90,.35),0 6px 0 rgba(0,0,0,.18)}
 .t-hover{border-radius:50% 50% 48% 48%/55% 55% 45% 45%;background:radial-gradient(circle at 35% 30%,#ff9ec4,#e0457f 60%,#b62b62)}
 .t-hover::after{content:"";position:absolute;bottom:-14px;left:50%;width:2px;height:16px;background:var(--muted)}
@@ -428,6 +430,9 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
         <span style="--c:var(--orange)">Orange: rechte Taste</span>
         <span style="--c:var(--green)" data-k="dbl">Grün: Doppelklick</span>
         <span style="--c:#e0457f" data-k="hover">Ballon: nur berühren</span>
+        <span style="--c:#f7c445" data-k="drag">Datei: in den Ordner ziehen</span>
+        <span style="--c:var(--purple)" data-k="M">Lila: Mausrad drücken</span>
+        <span style="--c:#c9b3ee" data-k="W">Lila Ring ↕: Mausrad drehen</span>
       </div>
     </div>
     <div class="drill hidden" id="drill">🎓 Übung – keine echten Dateien</div>
@@ -472,7 +477,7 @@ const LEVELS=[
  {name:'Ziehen & Ablegen',type:'drag',count:8,mouse:'needL',desc:'Linke Taste festhalten, Datei in den Ordner ziehen, loslassen.'},
  {name:'Scrollen',type:'scroll',count:10,mouse:'needW',desc:'Mausrad drehen, bis der Stern auftaucht – dann anklicken. Mit Strg + Rad vergrößern.'},
  {name:'Präzision',type:'prec',count:12,mouse:'needL',desc:'Ganz genau zielen: Fenster-Knöpfe, Kästchen, Tabs, Kalender, Regler und ein schmaler Gang. Beim Klicken stillhalten!'},
- {name:'Maus-Meister',type:'master',count:25,mouse:'col',desc:'Alles gemischt – und die Ziele verschwinden nach kurzer Zeit!'},
+ {name:'Maus-Meister',type:'master',count:25,mouse:'col',desc:'Alles gemischt: Klicken, Doppelklick, Ziehen, Mausrad und winzige Ziele – und alles verschwindet nach kurzer Zeit!'},
  {name:'Windows-Desktop',type:'scene',scenes:['desk'],count:12,mouse:'col',desc:'Keine Farben mehr! Doppelklick, einfacher Klick oder Rechtsklick? Du entscheidest.'},
  {name:'Datei-Explorer',type:'scene',scenes:['ex'],count:12,mouse:'col',desc:'Ordner öffnen, Dateien markieren, umbenennen: Welcher Klick ist richtig?'},
  {name:'Im Browser',type:'scene',scenes:['br'],count:12,mouse:'col',desc:'Links, Tabs und lange Seiten: Wann reicht ein Klick, wann scrollst du, wann drückst du das Mausrad?'},
@@ -481,7 +486,7 @@ const LEVELS=[
 const HINT={hover:'Bewege die Maus auf den Ballon. Du musst nicht klicken!',
  L:'Klicke mit der LINKEN Maustaste (Zeigefinger).',R:'Klicke mit der RECHTEN Maustaste (Mittelfinger).',
  mix:'Blau = linke Taste · Orange = rechte Taste',dbl:'Doppelklick: zweimal schnell links klicken. Maus dabei stillhalten!',
- drag:'Linke Taste gedrückt halten, Datei in den Ordner ziehen, dann loslassen.',scroll:'Drehe das Mausrad, bis du den Stern siehst. Dann klicke ihn mit links an.',prec:'Genau hinzeigen, dann klicken – und die Maus beim Klicken stillhalten!',master:'Schnell sein! Achte auf die Farben.',
+ drag:'Linke Taste gedrückt halten, Datei in den Ordner ziehen, dann loslassen.',scroll:'Drehe das Mausrad, bis du den Stern siehst. Dann klicke ihn mit links an.',prec:'Genau hinzeigen, dann klicken – und die Maus beim Klicken stillhalten!',master:'Schnell sein! Achte auf die Farben.',M:'Lila Kreis: Drücke das MAUSRAD einmal nach unten – wie eine Taste. Nicht drehen!',W:'Lila Ring: Zeige auf den Ring und DREHE das Mausrad, bis der Ring voll ist. Nicht klicken!',tiny:'Winziges Ziel! Genau hinzeigen und mit der LINKEN Taste klicken.',
  scene:'Jetzt zeigt dir keine Farbe mehr, welcher Klick gebraucht wird. Lies die Aufgabe und überlege selbst!'};
 const SIZES={gross:120,mittel:90,klein:64};
 const DBL_MS=500; // wie die Standardeinstellung von Windows: zweiter Klick spätestens 0,5 s nach dem ersten
@@ -565,7 +570,7 @@ function updateHud(){const done=S.hits+S.missed;$('sHits').textContent=done+'/'+
 function setMouse(cls){$('helpMouse').setAttribute('class',cls)}
 function setHint(t,err){const h=$('hint');h.textContent=t;h.classList.toggle('err',!!err);h.classList.remove('ok');clearTimeout(hintTimer);
   if(err)hintTimer=setTimeout(()=>{if(S)setHint(curHint())},S&&S.L.type==='scene'?5500:2600)}
-function curHint(){const t=S.L.type;if(t==='scene')return sceneHint();if(t==='scroll'||t==='prec')return S.hintNow||HINT[t];if(t==='master'&&S.target)return HINT[S.target.dataset.kind==='drag'?'drag':S.target.dataset.kind]||HINT.master;return HINT[t]}
+function curHint(){const t=S.L.type;if(t==='scene')return sceneHint();if(t==='scroll'||t==='prec')return S.hintNow||HINT[t];if(t==='master'&&S.target)return HINT[S.target.classList.contains('tiny')?'tiny':S.target.dataset.kind]||HINT.master;return HINT[t]}
 
 function randPos(w,h,pad,avoid){
   const W=area.clientWidth,H=area.clientHeight;let best=null,bd=-1;
@@ -587,7 +592,7 @@ function spawn(){
   const t=S.L.type,sz=S.size;
   let kind=t;
   if(t==='mix')kind=Math.random()<.5?'L':'R';
-  if(t==='master')kind=['L','R','L','R','dbl','hover'][Math.floor(Math.random()*6)];
+  if(t==='master')kind=masterKind();
   const avoid=[{x:mouse.x,y:mouse.y,r:sz}];
   if(S.target)avoid.push({x:+S.target.dataset.cx,y:+S.target.dataset.cy});
   const el=document.createElement('div');el.dataset.kind=kind;
@@ -597,20 +602,37 @@ function spawn(){
     avoid.push({x:fp.x,y:fp.y,r:fw});
     el.className='t-drag';el.innerHTML=FILE_SVG;const w=sz*.8,h=sz;const p=randPos(w,h,20,avoid);place(el,p.x,p.y,w,h);
   }else{
-    el.className='target t-'+kind;const h=kind==='hover'?sz*1.15:sz;const p=randPos(sz,h,24,avoid);place(el,p.x,p.y,sz,h);
-    el.style.fontSize=sz+'px';const big=sz>=85;
+    const tiny=kind==='tiny';if(tiny)kind='L';el.dataset.kind=kind;
+    const d=tiny?Math.max(26,Math.round(sz*.4)):sz;
+    el.className='target t-'+kind+(tiny?' tiny':'');const h=kind==='hover'?d*1.15:d;const p=randPos(d,h,24,avoid);place(el,p.x,p.y,d,h);
+    el.style.fontSize=d+'px';const big=d>=85;
     if(kind==='L')el.innerHTML=`<span class="lab">L${big?'<span class="sub">links</span>':''}</span>`;
     if(kind==='R')el.innerHTML=`<span class="lab">R${big?'<span class="sub">rechts</span>':''}</span>`;
     if(kind==='dbl')el.innerHTML=`<span class="lab">2×${big?'<span class="sub">doppelt</span>':''}</span>`;
+    if(kind==='M')el.innerHTML=`<span class="lab">●${big?'<span class="sub">Rad drücken</span>':''}</span>`;
+    if(kind==='W'){el.innerHTML=`<span class="lab">↕${big?'<span class="sub">Rad drehen</span>':''}</span>`;S.wsum=0}
     if(kind==='hover')el.addEventListener('mouseenter',()=>{if(S&&S.target===el)hit()});
   }
   area.appendChild(el);S.target=el;S.dbl=0;
   if(t==='master'){
-    setMouse(kind==='L'||kind==='dbl'?'needL':kind==='R'?'needR':'needM');setHint(curHint());
-    const ms=3400*(settings.size==='klein'?1.15:1);
-    S.timer=setTimeout(()=>{if(!S||S.target!==el)return;S.missed++;floatText('Zu langsam!',+el.dataset.cx,+el.dataset.cy,'bad');sMiss();
-      el.remove();S.target=null;updateHud();next()},ms);
+    setMouse(kind==='L'||kind==='dbl'||kind==='drag'?'needL':kind==='R'?'needR':kind==='M'||kind==='W'?'needW':'needM');setHint(curHint());
+    // Ziehen und Mausrad drehen dauern länger als ein Klick, winzige Ziele brauchen Zeit zum Zielen
+    const ms={drag:7000,W:5000,M:4000}[kind]||(el.classList.contains('tiny')?4200:3400);
+    const run=S,gone=()=>{if(S!==run||S.target!==el)return;
+      if(S.drag){S.timer=setTimeout(gone,800);return} // nicht mitten im Ziehen wegnehmen
+      S.missed++;floatText('Zu langsam!',+el.dataset.cx,+el.dataset.cy,'bad');sMiss();
+      el.remove();S.target=null;if(S.folder){S.folder.remove();S.folder=null}updateHud();next()};
+    S.timer=setTimeout(gone,ms*(settings.size==='klein'?1.15:1));
   }
+}
+// Maus-Meister: jede Fähigkeit aus Level 1 bis 8 kommt mehrmals dran, in gemischter Reihenfolge
+const MASTER_MIX=['L','L','L','R','R','R','dbl','dbl','dbl','hover','hover','drag','drag','drag','M','M','M','W','W','W','tiny','tiny','tiny'];
+function masterKind(){
+  if(!S.mplan||!S.mplan.length){const d=MASTER_MIX.slice();
+    for(let k=d.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[d[k],d[j]]=[d[j],d[k]]}
+    for(let k=1;k<d.length;k++)if(d[k]===d[k-1]){const j=d.findIndex((v,m)=>m>k&&v!==d[k]&&d[m-1]!==v&&d[m+1]!==d[k]);if(j>0)[d[k],d[j]]=[d[j],d[k]]}
+    S.mplan=d}
+  return S.mplan.shift();
 }
 function next(){if(S.hits+S.missed>=S.L.count)finish();else{const run=S;setTimeout(()=>{if(S===run)spawn()},S.L.type==='prec'?750:260)}}
 
@@ -640,8 +662,10 @@ area.addEventListener('mousedown',e=>{
   const t=e.target.closest('.target,.t-drag');const cur=S.target;
   if(!cur)return;
   if(cur.dataset.kind==='hover'){if(t!==cur){floatText('Nicht klicken – nur hinbewegen!',p.x,p.y,'info')}return}
+  if(cur.dataset.kind==='W'){floatText('Nicht klicken – Mausrad drehen!',p.x,p.y,'info');return}
   if(t!==cur){S.miss++;sMiss();floatText('Daneben',p.x,p.y,'bad');updateHud();return}
   const kind=cur.dataset.kind;
+  if(kind==='M'){if(btn==='M')hit();else wrong('Hier drückst du das MAUSRAD einmal nach unten – wie eine Taste, mit dem Zeigefinger.',p.x,p.y);return}
   if(btn==='M'){wrong('Das war das Mausrad. Nimm die '+(kind==='R'?'RECHTE':'LINKE')+' Taste!',p.x,p.y);return}
   if(kind==='L'||kind==='R'){if(btn===kind)hit();else wrong(kind==='L'?'Falsche Taste! Hier brauchst du die LINKE Taste (Zeigefinger).':'Falsche Taste! Hier brauchst du die RECHTE Taste (Mittelfinger).',p.x,p.y);return}
   if(kind==='dbl'){
@@ -749,6 +773,12 @@ window.addEventListener('wheel',e=>{
   if(!S||S.done||$('game').classList.contains('hidden'))return;
   const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);if(!dy)return;
   wheelFlash(dy);
+  if(S.L.type==='master'){e.preventDefault();const cur=S.target;
+    if(!cur||cur.dataset.kind!=='W')return;
+    if(e.target.closest&&e.target.closest('.t-W')!==cur){wheelInfo('Zeig zuerst mit der Maus auf den lila Ring – dann dreh das Rad.');return}
+    S.wsum+=Math.min(Math.abs(dy),100);const pc=Math.min(100,S.wsum/3);cur.style.setProperty('--p',pc);
+    if(pc>=100)hit();
+    return}
   if(S.L.type!=='scroll'){if(e.ctrlKey)e.preventDefault();return}
   const cur=S.target;
   if(cur&&cur.dataset.kind==='zoom'){e.preventDefault();
@@ -1353,6 +1383,7 @@ function finish(){
   $('rStats').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
   let tip='Weiter so! Probier als Nächstes kleinere Ziele (oben im Menü).';
   if(S.L.type==='scroll')tip='Merke: Rad zu dir hin drehen = nach unten, von dir weg = nach oben. Mit Strg + Rad machst du alles größer oder kleiner.';
+  if(S.L.type==='master')tip='Du kennst jetzt alle Maus-Griffe! Weiter geht es in Level 10: Dort zeigt dir keine Farbe mehr, welcher Klick richtig ist.';
   if(S.L.type==='prec')tip='Merke: Erst genau hinzeigen, dann klicken – und die Maus beim Drücken und Loslassen ganz stillhalten.';
   if(S.wrong>=2)tip='Tipp: Der Zeigefinger liegt auf der linken Taste, der Mittelfinger auf der rechten.';
   else if(S.slow>=2)tip='Tipp: Beim Doppelklick zweimal ganz schnell klicken und die Maus dabei nicht bewegen.';
